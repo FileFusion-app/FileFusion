@@ -20,7 +20,7 @@ This reference documents how to export archives from supported messaging platfor
 
 ### Telegram Desktop — [filefusion.app/telegram-chat-to-pdf](https://filefusion.app/telegram-chat-to-pdf)
 - **How to export:** Open the conversation in **Telegram Desktop** (Windows, macOS, or Linux) → `⋮` → **Export chat history** → check **Photos** if needed → Format: **Machine-readable JSON** (`result.json`).
-- **Archive contents:** Export folder containing `result.json` and a `photos/` subfolder. Compress the folder into a `.zip` file to include inline photos, or select `result.json` directly for text-only transcripts.
+- **Archive contents:** Export folder containing `result.json` and a `photos/` subfolder. Compress the folder into a `.zip` file to include photos, or select `result.json` directly for text-only transcripts.
 - **How FileFusion handles it:** Preserves rich text entities (links, bold/italic, code), reply references (`reply_to_message_id`), sender names, and inline images from `photos/`.
 
 ### Slack — [filefusion.app/slack-export-to-pdf](https://filefusion.app/slack-export-to-pdf)
