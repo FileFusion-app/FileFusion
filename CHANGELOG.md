@@ -17,4 +17,4 @@ Notable updates to **FileFusion** ([https://filefusion.app](https://filefusion.a
 - **Mask Data Enhancements:** Opt-in browser storage for custom client/company terms (off by default), file import (`PDF`, `DOCX`, `XLSX`, `CSV`, `.env`, `.log`), and `.txt` / `.md` file download.
 
 ### Browser Extensions (`v1.0.2`)
-- Published **FileFusion: Mask Sensitive Data** and **FileFusion: Combine Files to Markdown** on the **Chrome Web Store** and **Microsoft Edge Add-ons** (100% offline MV3 side-panel architecture).
+- Published **FileFusion: Mask Sensitive Data** and **FileFusion: Combine Files to Markdown** on the **Chrome Web Store**, **Microsoft Edge Add-ons**, and **Mozilla Firefox Add-ons** (100% offline MV3 side-panel / sidebar architecture).

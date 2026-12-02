@@ -42,9 +42,9 @@ FileFusion installs a static offline service worker (`sw.js`) on first load so w
 | **`localStorage`** | **Off by default** | Optional user-saved custom terms list (`ff_saved_custom_terms`) **only** if you explicitly check *Save custom terms in this browser* + UI theme preference | Unchecking *Save custom terms in this browser* immediately deletes the saved list |
 | **Cookies** | None | FileFusion sets zero tracking or advertising cookies | Not used |
 
-### Browser Sidebar Extensions (Chrome & Microsoft Edge)
+### Browser Sidebar Extensions (Chrome, Microsoft Edge, & Firefox)
 
-1. Open `chrome://extensions` or `edge://extensions` and click **Details** on **FileFusion: Mask Sensitive Data** or **FileFusion: Combine Files to Markdown**.
+1. Open `chrome://extensions`, `edge://extensions`, or `about:addons` and inspect **FileFusion: Mask Sensitive Data** or **FileFusion: Combine Files to Markdown**.
 2. Verify permissions:
    - Uses `sidePanel`, `activeTab`, `scripting`, `contextMenus`, and `storage` (local extension storage only).
    - Zero `host_permissions` (`<all_urls>` is **not** requested)—the extension cannot read web pages in the background and accesses the active tab only when you explicitly trigger an action.

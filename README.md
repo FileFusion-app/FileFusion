@@ -32,9 +32,11 @@ Use FileFusion directly alongside ChatGPT, Claude, Gemini, NotebookLM, Perplexit
 - **FileFusion: Mask Sensitive Data**
   - [Chrome Web Store](https://chromewebstore.google.com/detail/filefusion-mask-sensitive/mfcdpcjgbkcmnaffkdiebgndppodjfma)
   - [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/filefusion-mask-sensitiv/oflhbndpkgbkccpcmfelcgnohmlkikmd)
+  - [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/filefusion-mask-sensitive-data/)
 - **FileFusion: Combine Files to Markdown**
   - [Chrome Web Store](https://chromewebstore.google.com/detail/filefusion-combine-files/obafanddnomjioijggcccglhhcknciom)
   - [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/filefusion-combine-files/haamenkdjeblldkbkndgjbpfeiimomgp)
+  - [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/filefusion-files-to-markdown/)
 
 ---
 
