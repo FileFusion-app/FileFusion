@@ -31,7 +31,7 @@ FileFusion installs a static offline service worker (`sw.js`) on first load so w
 
 ---
 
-## Method 3: Browser Storage & Extension Audit
+## Method 3: Browser Storage and Extension Audit
 
 ### Web Application Storage Lifecycle
 
@@ -42,7 +42,7 @@ FileFusion installs a static offline service worker (`sw.js`) on first load so w
 | **`localStorage`** | **Off by default** | Optional user-saved custom terms list (`ff_saved_custom_terms`) **only** if you explicitly check *Save custom terms in this browser* + UI theme preference | Unchecking *Save custom terms in this browser* immediately deletes the saved list |
 | **Cookies** | None | FileFusion sets zero tracking or advertising cookies | Not used |
 
-### Browser Sidebar Extensions (Chrome, Microsoft Edge, & Firefox)
+### Browser Sidebar Extensions (Chrome, Microsoft Edge, and Firefox)
 
 1. Open `chrome://extensions`, `edge://extensions`, or `about:addons` and inspect **FileFusion: Mask Sensitive Data** or **FileFusion: Combine Files to Markdown**.
 2. Verify permissions:

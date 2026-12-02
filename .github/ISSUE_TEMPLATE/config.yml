@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability Report
+    url: https://github.com/FileFusion-app/FileFusion/blob/main/SECURITY.md
+    about: Report security or privacy vulnerabilities privately via contact@filefusion.app rather than opening a public issue.
+  - name: FileFusion Web Workspaces
+    url: https://filefusion.app
+    about: Open Chat to PDF, Files to Markdown, Mask data, or AI chat export in your browser.

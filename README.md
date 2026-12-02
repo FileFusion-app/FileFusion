@@ -1,67 +1,60 @@
-# FileFusion — On-Device Chat, Document, and AI Context Workspaces
+# FileFusion
 
-**Website:** [https://filefusion.app](https://filefusion.app)  
-**Security & Verification:** [https://filefusion.app/security](https://filefusion.app/security) · [Zero-Upload Audit Guide](./docs/ZERO_UPLOAD_VERIFICATION.md)  
-**Format Compatibility:** [Supported Export Schemas](./docs/EXPORT_FORMAT_REFERENCE.md)
+Browser-based workspaces and sidebar extensions for formatting exported chats as PDF, combining documents into Markdown, masking sensitive text before prompting AI tools, and converting AI chat exports. All file parsing and conversion runs locally in the user's browser without server uploads.
 
-FileFusion provides private, browser-based workspaces and sidebar extensions to format exported chats, prepare documents for AI assistants, mask sensitive data, and convert AI conversation archives—**100% locally on your device with zero file uploads**.
+- **Website:** [filefusion.app](https://filefusion.app)
+- **Local processing verification:** [docs/ZERO_UPLOAD_VERIFICATION.md](./docs/ZERO_UPLOAD_VERIFICATION.md) · [filefusion.app/security](https://filefusion.app/security)
+- **Export format reference:** [docs/EXPORT_FORMAT_REFERENCE.md](./docs/EXPORT_FORMAT_REFERENCE.md)
+- **Release notes:** [CHANGELOG.md](./CHANGELOG.md)
 
----
+## About this repository
 
-## Live Workspaces on [filefusion.app](https://filefusion.app)
+This repository contains the public documentation, supported export schemas, local-processing verification guides, release notes, and public issue tracker for [FileFusion](https://filefusion.app) and its browser extensions. The production web application and extension builds are maintained in a private repository.
 
-| Workspace | Direct URL | Supported Inputs | Output Formats |
+## Workspaces
+
+| Workspace | URL | Supported inputs | Outputs |
 | :--- | :--- | :--- | :--- |
-| **Chat to PDF** | [filefusion.app/chat-to-pdf](https://filefusion.app/chat-to-pdf) | WhatsApp, Telegram Desktop, and Slack `.zip`, `.txt`, and `.json` exports | Formatted chat-bubble PDF (photos, emojis, replies, SHA-256 summary) + `Insights as PNG` summary |
-| **WhatsApp to PDF** | [filefusion.app/whatsapp-chat-to-pdf](https://filefusion.app/whatsapp-chat-to-pdf) | iPhone (`_chat.txt`) and Android WhatsApp `.zip` (with media) or `.txt` | Printable and downloadable chat-bubble PDF + WhatsApp chat statistics (`Insights as PNG`) |
-| **Telegram to PDF** | [filefusion.app/telegram-chat-to-pdf](https://filefusion.app/telegram-chat-to-pdf) | Telegram Desktop `result.json` and zipped export folders (`photos/`) | Printable and downloadable chat-bubble PDF + Telegram chat statistics (`Insights as PNG`) |
-| **Slack to PDF** | [filefusion.app/slack-export-to-pdf](https://filefusion.app/slack-export-to-pdf) | Slack workspace/channel `.zip` archives (`users.json` + daily `YYYY-MM-DD.json`) | Chronological PDF with resolved member names + Slack channel activity (`Insights as PNG`) |
-| **Files to Markdown** | [filefusion.app/files-to-markdown](https://filefusion.app/files-to-markdown) | `PDF`, Word (`.docx`), Excel (`.xlsx`, `.xls`, `.csv`), `HTML`, code, dropped folders, `.zip` | Combined `.md` (uses 40%–70% fewer AI tokens; auto-splits >450,000 words) |
-| **Combine Files for NotebookLM** | [filefusion.app/combine-files-for-notebooklm](https://filefusion.app/combine-files-for-notebooklm) | Multiple PDFs, Word documents, spreadsheets, code folders, and `.zip` archives | NotebookLM-ready `.md` sources with table of contents and 450,000-word part splits |
-| **Mask Sensitive Data** | [filefusion.app/ai-data-masker](https://filefusion.app/ai-data-masker) | Pasted text or `PDF`, `.docx`, `.xlsx`, `.csv`, `.md`, `.log`, and `.env` files | Numbered placeholders (`[PERSON_1]`, `[EMAIL_1]`, `[API_KEY_1]`, `[CUSTOM_1]`) + 1-click AI reply restoration |
-| **AI Chat Export** | [filefusion.app/ai-chat-export](https://filefusion.app/ai-chat-export) | ChatGPT, Claude, Google Gemini Takeout, xAI Grok, and DeepSeek `.zip` / `.json` / `.html` backups | Formatted PDF, 1 combined `.md`, or `.zip` of separate `.md` files (Obsidian / Notion) |
-| **ChatGPT Export to Markdown** | [filefusion.app/chatgpt-export-to-markdown](https://filefusion.app/chatgpt-export-to-markdown) | OpenAI `conversations.json` or `.zip` data export | Clean `.md` (active branch only), `.zip` per conversation, or PDF |
-| **Claude Export to Markdown** | [filefusion.app/claude-export-to-markdown](https://filefusion.app/claude-export-to-markdown) | Anthropic Claude `conversations.json` or `.zip` data export | Clean `.md` (with optional extended thinking blocks), `.zip` per chat, or PDF |
+| **Chat to PDF** | [filefusion.app/chat-to-pdf](https://filefusion.app/chat-to-pdf) | WhatsApp, Telegram Desktop, and Slack `.zip`, `.txt`, and `.json` exports | Chronological chat-bubble PDF (photos, replies, color emojis, optional page 1 `SHA-256` archive summary) and `Insights as PNG` chat statistics |
+| **WhatsApp to PDF** | [filefusion.app/whatsapp-chat-to-pdf](https://filefusion.app/whatsapp-chat-to-pdf) | iPhone (`_chat.txt`) and Android WhatsApp `.zip` (with media) or `.txt` transcripts | Downloadable and printable PDF with photos inside chat bubbles, plus WhatsApp chat statistics (`Insights as PNG`) |
+| **Telegram to PDF** | [filefusion.app/telegram-chat-to-pdf](https://filefusion.app/telegram-chat-to-pdf) | Telegram Desktop `result.json` and zipped export folders containing `photos/` | Downloadable and printable PDF with photos and replies, plus Telegram chat statistics (`Insights as PNG`) |
+| **Slack to PDF** | [filefusion.app/slack-export-to-pdf](https://filefusion.app/slack-export-to-pdf) | Slack workspace and channel `.zip` archives (`users.json` and daily `YYYY-MM-DD.json` files) | Chronological PDF with resolved member names, plus Slack channel activity (`Insights as PNG`) |
+| **Files to Markdown** | [filefusion.app/files-to-markdown](https://filefusion.app/files-to-markdown) | `PDF`, Word (`.docx`), Excel (`.xlsx`, `.xls`, `.csv`), `HTML`, text, code files, folders, and `.zip` archives | Combined `.md` file with word and token counts, file reordering, and automatic 450,000-word multi-part splits |
+| **Combine files for NotebookLM** | [filefusion.app/combine-files-for-notebooklm](https://filefusion.app/combine-files-for-notebooklm) | Multiple PDFs, Word documents, spreadsheets, code folders, and `.zip` archives | Structured `.md` sources with table of contents and automatic 450,000-word splits for Google NotebookLM limits |
+| **Mask data** | [filefusion.app/ai-data-masker](https://filefusion.app/ai-data-masker) | Pasted text or `PDF`, `.docx`, `.xlsx`, `.csv`, `.md`, `.log`, and `.env` files | Reversible numbered placeholders (`[PERSON_1]`, `[EMAIL_1]`, `[API_KEY_1]`, `[CUSTOM_1]`) with reply restoration and `.txt`/`.md` download |
+| **AI chat export** | [filefusion.app/ai-chat-export](https://filefusion.app/ai-chat-export) | ChatGPT, Claude, Google Gemini Takeout, xAI Grok, and DeepSeek `.zip`, `.json`, and `.html` exports | Formatted PDF, combined `.md`, or `.zip` of separate `.md` files for Obsidian and Notion |
+| **ChatGPT to Markdown** | [filefusion.app/chatgpt-export-to-markdown](https://filefusion.app/chatgpt-export-to-markdown) | OpenAI ChatGPT `.zip` archives and `conversations.json` backups | Active-branch `.md`, per-thread `.zip`, or PDF |
+| **Claude to Markdown** | [filefusion.app/claude-export-to-markdown](https://filefusion.app/claude-export-to-markdown) | Anthropic Claude `.zip` archives and `conversations.json` backups | Clean `.md` (with optional extended thinking blocks), per-thread `.zip`, or PDF |
 
----
+## Browser extensions
 
-## Official Browser Sidebar Extensions
+Official Manifest V3 sidebar extensions run locally alongside web apps using `sidePanel`, `activeTab`, `scripting`, `contextMenus`, and local `storage` permissions, with no `<all_urls>` host permissions.
 
-Use FileFusion directly alongside ChatGPT, Claude, Gemini, NotebookLM, Perplexity, DeepSeek, or Grok in your browser side panel—with the same 100% on-device processing and zero external network requests:
+| Extension | Chrome | Microsoft Edge | Firefox |
+| :--- | :--- | :--- | :--- |
+| **FileFusion: Mask Sensitive Data** | [Chrome Web Store](https://chromewebstore.google.com/detail/filefusion-mask-sensitive/mfcdpcjgbkcmnaffkdiebgndppodjfma) | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/filefusion-mask-sensitiv/oflhbndpkgbkccpcmfelcgnohmlkikmd) | [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/filefusion-mask-sensitive-data/) |
+| **FileFusion: Combine Files to Markdown** | [Chrome Web Store](https://chromewebstore.google.com/detail/filefusion-combine-files/obafanddnomjioijggcccglhhcknciom) | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/filefusion-combine-files/haamenkdjeblldkbkndgjbpfeiimomgp) | [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/filefusion-files-to-markdown/) |
 
-- **FileFusion: Mask Sensitive Data**
-  - [Chrome Web Store](https://chromewebstore.google.com/detail/filefusion-mask-sensitive/mfcdpcjgbkcmnaffkdiebgndppodjfma)
-  - [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/filefusion-mask-sensitiv/oflhbndpkgbkccpcmfelcgnohmlkikmd)
-  - [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/filefusion-mask-sensitive-data/)
-- **FileFusion: Combine Files to Markdown**
-  - [Chrome Web Store](https://chromewebstore.google.com/detail/filefusion-combine-files/obafanddnomjioijggcccglhhcknciom)
-  - [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/filefusion-combine-files/haamenkdjeblldkbkndgjbpfeiimomgp)
-  - [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/filefusion-files-to-markdown/)
+## Verify local processing
 
----
-
-## Verify Zero File Uploads in 60 Seconds
-
-FileFusion has no backend upload endpoints, cloud storage buckets, or server-side document workers. Anyone can verify this independently:
+FileFusion has no backend upload endpoints or server-side document workers. To verify local-only execution:
 
 1. Open any workspace on [filefusion.app](https://filefusion.app).
-2. Press `F12` (or right-click → **Inspect**) and open the **Network** tab.
-3. Clear the network log—or **turn off Wi-Fi / enable Airplane Mode** completely.
-4. Select any `.zip`, `.pdf`, `.docx`, `.xlsx`, or `conversations.json` file and generate your PDF, Markdown bundle, or masked prompt.
-5. Confirm **zero outbound network requests** occur while reading, converting, masking, or downloading your files.
+2. Open Developer Tools (`F12`) and switch to the **Network** panel.
+3. Clear the network log or disconnect from the internet (offline mode is supported via the static service worker).
+4. Select a `.zip`, `.pdf`, `.docx`, `.xlsx`, `result.json`, or `conversations.json` file, run a conversion, and confirm zero outbound upload requests occur.
 
-See the full audit walkthrough in [docs/ZERO_UPLOAD_VERIFICATION.md](./docs/ZERO_UPLOAD_VERIFICATION.md).
+See [docs/ZERO_UPLOAD_VERIFICATION.md](./docs/ZERO_UPLOAD_VERIFICATION.md) for the full browser storage, service worker, and extension permission audit steps.
 
----
+## Documentation and support
 
-## Documentation & Community Support
-
-- **[Zero-Upload Verification Guide](./docs/ZERO_UPLOAD_VERIFICATION.md)** — How to audit network activity, offline PWA behavior, browser storage, and extension permissions.
-- **[Export Format Reference](./docs/EXPORT_FORMAT_REFERENCE.md)** — File structures and export steps for WhatsApp, Telegram Desktop, Slack, NotebookLM, ChatGPT, Claude, Google Gemini Takeout, Grok, and DeepSeek.
-- **[Changelog](./CHANGELOG.md)** — Public release history across web workspaces and browser extensions.
-- **[Security Policy](./SECURITY.md)** — Responsible disclosure instructions (`contact@filefusion.app`).
-- **Bug Reports & Format Edge Cases** — Open a ticket in the **Issues** tab if an exported archive uses a new timestamp or schema variant. *(Never attach real private chat transcripts or confidential files to public issues—use a short synthetic snippet instead.)*
+- [Export Format Reference](./docs/EXPORT_FORMAT_REFERENCE.md): Supported input schemas, export instructions, and output formats across WhatsApp, Telegram Desktop, Slack, NotebookLM, ChatGPT, Claude, Google Gemini Takeout, Grok, and DeepSeek.
+- [Zero-Upload Verification Guide](./docs/ZERO_UPLOAD_VERIFICATION.md): Steps to audit network traffic, offline PWA behavior, browser storage lifecycle, and extension permissions.
+- [Changelog](./CHANGELOG.md): Versioned release history across web workspaces and browser extensions.
+- [Contributing](./CONTRIBUTING.md): How to report export format edge cases with redacted sample snippets or submit documentation updates.
+- [Security Policy](./SECURITY.md): Private vulnerability disclosure instructions (`contact@filefusion.app`).
+- [License](./LICENSE): Documentation license (`CC BY 4.0`) and software copyright notice.
 
 ---
 
-© FileFusion ([filefusion.app](https://filefusion.app)) · Built by [RohiTech Labs](https://rohitechlabs.com)
+Copyright (c) 2026 [RohiTech Labs](https://rohitechlabs.com)

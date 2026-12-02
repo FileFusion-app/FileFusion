@@ -1,0 +1,77 @@
+name: Bug report or format edge case
+description: Report a parsing, formatting, or UI issue in FileFusion web workspaces or browser extensions.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Privacy reminder:** Never attach real private chat exports, confidential documents, or API keys to a public GitHub issue. Replace real names and message text with fake sample lines before submitting.
+
+  - type: dropdown
+    id: workspace
+    attributes:
+      label: Workspace or extension
+      description: Select where the issue occurred.
+      options:
+        - Chat to PDF (/chat-to-pdf, WhatsApp, Telegram, Slack)
+        - Files to Markdown (/files-to-markdown, NotebookLM)
+        - Mask data (/ai-data-masker)
+        - AI chat export (/ai-chat-export, ChatGPT, Claude, Gemini, Grok, DeepSeek)
+        - Browser extension (Mask Sensitive Data)
+        - Browser extension (Combine Files to Markdown)
+        - Documentation
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - iOS
+        - Android
+        - Linux
+        - ChromeOS
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      description: Include the browser name and version if known.
+      placeholder: "Chrome 131, Safari 18, Edge 131, Firefox 133"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Steps to reproduce and expected result
+      description: Describe what happened and what you expected instead.
+      placeholder: |
+        1. Open /whatsapp-chat-to-pdf
+        2. Select exported file
+        3. Observed behavior and expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: sample
+    attributes:
+      label: Synthetic sample snippet (optional)
+      description: Paste 2 to 3 lines with fake names and fake messages showing the timestamp or JSON structure if reporting an export format issue.
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: privacy-check
+    attributes:
+      label: Privacy confirmation
+      options:
+        - label: I confirmed this report contains no real private chat messages, personal data, or API keys.
+          required: true

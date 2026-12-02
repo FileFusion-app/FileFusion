@@ -1,0 +1,34 @@
+name: Feature or format request
+description: Suggest a new export format, workflow improvement, or browser extension capability.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Chat to PDF
+        - Files to Markdown
+        - Mask data
+        - AI chat export
+        - Browser extensions
+        - New file or export format
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the workflow or file format you would like FileFusion to support.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Source app and desired output (optional)
+      description: Name the app that generates the export (for example, Signal, Discord, or Notion) and the output format you need (PDF, Markdown, PNG, or ZIP).
+    validations:
+      required: false

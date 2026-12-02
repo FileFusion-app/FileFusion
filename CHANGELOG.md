@@ -1,22 +1,25 @@
 # Changelog
 
-Notable updates to **FileFusion** ([https://filefusion.app](https://filefusion.app)) and official FileFusion browser extensions.
+All notable updates to [FileFusion](https://filefusion.app) and its browser extensions are documented in this file.
 
----
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 2026-12 — Workflow Expansion, AI Chat Export & Archive Integrity
+## [2.1.0] - 2026-12-02
 
 ### Added
-- **Chat Insights and PNG Summary (`/chat-to-pdf`, `/whatsapp-chat-to-pdf`, `/telegram-chat-to-pdf`, `/slack-export-to-pdf`):** On-device `Insights` tab showing message totals, words on average, active days, longest streak, most active day, peak time, `People` breakdown (1-to-1 comparison and Top-10 ranked group grid), hourly and weekday charts, `First to message`, `Longest message`, `Top emojis`, top 5 words across all Unicode scripts, `Media and links` breakdown, `Hide names` option, and `Insights as PNG` download alongside PDF export.
-- **Cross-Platform Chat Parser Parity:** Added file-wide `MM/DD/YY` vs `DD/MM/YY` detection, iPhone `\u200e` directional mark cleanup and `.heic`/`.heif` photo classification, local calendar date normalization for Telegram and Slack, Slack `:shortcode:` emoji conversion, and full multi-line wrapping for long group titles in PDF and PNG exports.
-- **AI Chat Export Workspace (`/ai-chat-export`):** Local viewer, instant multi-thread search, and converter for exported **ChatGPT**, **Claude**, **Google Gemini Takeout** (`MyActivity.json` / `.html`), **xAI Grok** (`prod-grok-backend.json`), and **DeepSeek** (`R1` reasoning fragments) archives—exporting to formatted PDF, combined Markdown (`.md`), or a `.zip` of individual Markdown files for Obsidian and Notion.
-- **Dedicated Workflow Routes:**
-  - `/combine-files-for-notebooklm` — Pre-configured NotebookLM Markdown bundler with table of contents, source-limit guidance, and automatic `>450,000`-word multi-part splits.
-  - `/chatgpt-export-to-markdown` — Dedicated OpenAI `conversations.json` active-branch Markdown & PDF converter.
-  - `/claude-export-to-markdown` — Dedicated Anthropic Claude export viewer & converter with optional extended thinking blocks.
-- **Chat to PDF Archive Summary (`SHA-256`):** Optional page-1 summary card displaying source filename, `SHA-256` file checksum, date range, and participant message counts, with 1:1 Download and Print rendering parity.
-- **Files to Markdown Folder Drop & Reordering:** Drag-and-drop full project folders, reorder documents before downloading, view word counts and estimated AI tokens, and split >450,000-word bundles automatically.
-- **Mask Data Enhancements:** Opt-in browser storage for custom client/company terms (off by default), file import (`PDF`, `DOCX`, `XLSX`, `CSV`, `.env`, `.log`), and `.txt` / `.md` file download.
+- `Insights` tab across `/chat-to-pdf`, `/whatsapp-chat-to-pdf`, `/telegram-chat-to-pdf`, and `/slack-export-to-pdf` showing message totals, words on average, active days, longest streak, most active day, peak time, `People` breakdown (1-to-1 split comparison and Top-10 group grid with expandable list), hourly and weekday charts, `First to message`, `Longest message`, `Top emojis`, top 5 words across Unicode scripts, and `Media and links` totals.
+- `Hide names` option and `Insights as PNG` export in the `Download` menu alongside `Chat as PDF`.
 
-### Browser Extensions (`v1.0.2`)
-- Published **FileFusion: Mask Sensitive Data** and **FileFusion: Combine Files to Markdown** on the **Chrome Web Store**, **Microsoft Edge Add-ons**, and **Mozilla Firefox Add-ons** (100% offline MV3 side-panel / sidebar architecture).
+### Changed
+- WhatsApp parser now detects `MM/DD/YY` and `DD/MM/YY` date order across the full file, strips iPhone directional control marks (`\u200e`), and classifies `.heic` and `.heif` attachments as photos.
+- Telegram and Slack parsers now normalize message dates to local calendar days, convert Slack `:shortcode:` emoji tokens, and wrap long conversation titles across multiple lines in PDF and PNG exports.
+
+## [2.0.0] - 2026-11-29
+
+### Added
+- `AI chat export` workspace (`/ai-chat-export`, `/chatgpt-export-to-markdown`, `/claude-export-to-markdown`) for viewing, searching, and converting ChatGPT, Claude, Google Gemini Takeout, xAI Grok, and DeepSeek exports into formatted PDF, combined Markdown, or a `.zip` of separate `.md` files for Obsidian and Notion.
+- Dedicated `Combine files for NotebookLM` workflow (`/combine-files-for-notebooklm`) with a top document index and automatic 450,000-word multi-part `.md` splits.
+- Optional page 1 `Archive summary` card in `Chat to PDF` displaying the source file name, `SHA-256` file checksum, date range, and participant message counts, with unified Download and Print output.
+- Folder drag-and-drop, file reordering, word and AI token estimates, and multi-part `.md` splits in `Files to Markdown`.
+- Document import (`PDF`, `DOCX`, `XLSX`, `CSV`, `.env`, `.log`), `.txt`/`.md` download, and opt-in browser storage for custom terms in `Mask data`.
+- Official `v1.0.2` browser sidebar extensions (`FileFusion: Mask Sensitive Data` and `FileFusion: Combine Files to Markdown`) published on the Chrome Web Store, Microsoft Edge Add-ons, and Mozilla Firefox Add-ons.
