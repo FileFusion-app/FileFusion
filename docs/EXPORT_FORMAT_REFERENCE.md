@@ -29,6 +29,16 @@ This reference documents how to export archives from supported messaging platfor
 - **Archive contents:** Top-level `users.json` and `channels.json`, plus one subfolder per channel containing daily `YYYY-MM-DD.json` files.
 - **How FileFusion handles it:** Resolves raw Slack member IDs (`<@U012AB3CD>`) to display names using `users.json`, converts Slack `:shortcode:` emoji tokens, merges daily `YYYY-MM-DD.json` files in chronological order into 1 searchable PDF, and computes channel activity in the **Insights** tab.
 
+### Google Chat Takeout: [filefusion.app/chat-to-pdf](https://filefusion.app/chat-to-pdf)
+- **How to export:** Open [takeout.google.com](https://takeout.google.com) → click **Deselect all** → select **Google Chat** → download the `.zip` archive.
+- **Archive contents:** `Google Chat/Groups/<Space or DM>/messages.json`, `group_info.json`, and sibling media attachments referenced by `export_name`.
+- **How FileFusion handles it:** Auto-detects Google Takeout `.zip` archives and standalone `messages.json` files, normalizes both ISO 8601 and legacy Takeout UTC timestamps, keeps sender names, `quoted_message_metadata` replies, and attached photos in place, and computes chat statistics in the **Insights** tab.
+
+### Discord: [filefusion.app/chat-to-pdf](https://filefusion.app/chat-to-pdf)
+- **How to export:** Request your official **Discord Data Package** under *User Settings → Privacy and Safety → Request all of my Data*, or export channel JSON logs directly.
+- **Archive contents:** Official Data Package `.zip` archives contain `account/user.json`, `messages/index.json`, and per-channel `channel.json` + `messages.json` (`ID`, `Timestamp`, `Contents`, `Attachments`). Standard channel `.json` exports contain `{ guild, channel, messages }` objects with authors, replies, reactions, and attachments.
+- **How FileFusion handles it:** Auto-detects both schemas, sorts messages into chronological order, resolves mentions and custom emoji tags, preserves replies, reactions, and attached images, and computes chat statistics in the **Insights** tab.
+
 ---
 
 ## 2. Documents and Folders to Markdown for AI and NotebookLM
@@ -40,6 +50,7 @@ This reference documents how to export archives from supported messaging platfor
   - **PDF (`.pdf`):** Extracts selectable text page by page and promotes larger typographic titles to Markdown headings (`#`, `##`). Image-only scanned PDFs display a notice.
   - **Microsoft Word (`.docx`):** Preserves heading hierarchy, lists, bold and italic formatting, links, and tables.
   - **Excel and CSV (`.xlsx`, `.xls`, `.csv`, `.tsv`):** Converts every worksheet into a labeled GitHub-Flavored Markdown table.
+  - **Meeting and Video Transcripts (`.vtt`, `.srt`):** Removes `WEBVTT` headers, cue numbers, millisecond timestamps, styling tags, and repeated rolling caption lines from Zoom, Microsoft Teams, Google Meet, and YouTube transcripts while keeping speaker names intact in clean Markdown paragraphs.
   - **HTML, Markdown, Text, and Code (`.html`, `.md`, `.txt`, `.json`, `.yaml`, `.xml`, `.py`, `.ts`, `.js`, `.sql`, `.log`, `.env`):** Wraps source and configuration files in syntax-labeled fenced code blocks with relative file paths preserved on folder or `.zip` drop.
 - **Google NotebookLM source and word limits:**
   - NotebookLM caps each notebook at **50 sources** on the standard tier (`100` to `600` sources on paid tiers) and **500,000 words** per source.

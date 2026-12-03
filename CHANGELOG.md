@@ -4,6 +4,16 @@ All notable updates to [FileFusion](https://filefusion.app) and its browser exte
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-12-03
+
+### Added
+- Auto-detection for **Google Chat Takeout** (`.zip` archives with `messages.json`, `group_info.json`, and attached photos, plus standalone `messages.json`) inside `/chat-to-pdf` with full `Chat as PDF` and `Insights` support.
+- Auto-detection for **Discord** exports (standard channel/DM `.json` exports and official Discord Data Package `.zip` / `messages.json` archives) inside `/chat-to-pdf` with chronological sorting, reply quotes, reactions, and `Insights` support.
+- Automatic **`.vtt` and `.srt` transcript cleaning** inside `/files-to-markdown`, `/combine-files-for-notebooklm`, and `/ai-data-masker`, stripping cue numbers, timestamps, styling tags, and repeated rolling caption lines from Zoom, Microsoft Teams, Google Meet, and YouTube captions while keeping speaker names intact.
+
+### Changed
+- Converted below-the-fold card scroll animations to transform-only GPU motion and hero mini-tabs to GPU `opacity`-only transitions, achieving `100 / 100 / 100 / 100` PageSpeed Insights scores across Mobile and Desktop.
+
 ## [2.1.0] - 2026-12-02
 
 ### Added
