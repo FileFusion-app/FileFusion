@@ -22,22 +22,22 @@ This reference documents how to export archives from supported messaging platfor
 ### Telegram Desktop: [filefusion.app/telegram-chat-to-pdf](https://filefusion.app/telegram-chat-to-pdf)
 - **How to export:** Open the conversation in **Telegram Desktop** (Windows, macOS, or Linux) → `⋮` → **Export chat history** → check **Photos** if needed → Format: **Machine-readable JSON** (`result.json`).
 - **Archive contents:** Export folder containing `result.json` and a `photos/` subfolder. Compress the folder into a `.zip` file to include photos, or select `result.json` directly for text-only transcripts.
-- **How FileFusion handles it:** Preserves rich text entities (links, bold, italic, code), reply references (`reply_to_message_id`), sender names, and photos from `photos/` inside chat bubbles, and computes Telegram chat statistics in the **Insights** tab.
+- **How FileFusion handles it:** Preserves formatted text, web links, quoted replies, sender names, and photos from `photos/` inside chat bubbles, and calculates Telegram chat statistics in the **Insights** tab.
 
 ### Slack: [filefusion.app/slack-export-to-pdf](https://filefusion.app/slack-export-to-pdf)
 - **How to export:** Slack Desktop or Web → **Workspace Settings** → **Import/Export Data** → **Export** → download the `.zip` archive.
 - **Archive contents:** Top-level `users.json` and `channels.json`, plus one subfolder per channel containing daily `YYYY-MM-DD.json` files.
-- **How FileFusion handles it:** Resolves raw Slack member IDs (`<@U012AB3CD>`) to display names using `users.json`, converts Slack `:shortcode:` emoji tokens, merges daily `YYYY-MM-DD.json` files in chronological order into 1 searchable PDF, and computes channel activity in the **Insights** tab.
+- **How FileFusion handles it:** Shows team members’ real names instead of Slack ID codes whenever `users.json` is included, converts Slack emojis, merges daily `.json` files in chronological order into 1 PDF, and calculates channel activity in the **Insights** tab.
 
 ### Google Chat Takeout: [filefusion.app/chat-to-pdf](https://filefusion.app/chat-to-pdf)
-- **How to export:** Open [takeout.google.com](https://takeout.google.com) → click **Deselect all** → select **Google Chat** → download the `.zip` archive.
-- **Archive contents:** `Google Chat/Groups/<Space or DM>/messages.json`, `group_info.json`, and sibling media attachments referenced by `export_name`.
-- **How FileFusion handles it:** Auto-detects Google Takeout `.zip` archives and standalone `messages.json` files, normalizes both ISO 8601 and legacy Takeout UTC timestamps, keeps sender names, `quoted_message_metadata` replies, and attached photos in place, and computes chat statistics in the **Insights** tab.
+- **How to export:** Open [takeout.google.com](https://takeout.google.com) → select **Deselect all** → check **Google Chat** → download the `.zip` archive.
+- **Archive contents:** Google Takeout `.zip` archive, or individual conversation folders containing `messages.json` and attached media files.
+- **How FileFusion handles it:** Reads Google Takeout `.zip` archives and standalone `messages.json` files directly, keeping sender names, quoted replies, and attached photos in place, and calculates chat statistics in the **Insights** tab.
 
 ### Discord: [filefusion.app/chat-to-pdf](https://filefusion.app/chat-to-pdf)
-- **How to export:** Request your official **Discord Data Package** under *User Settings → Privacy and Safety → Request all of my Data*, or export channel JSON logs directly.
-- **Archive contents:** Official Data Package `.zip` archives contain `account/user.json`, `messages/index.json`, and per-channel `channel.json` + `messages.json` (`ID`, `Timestamp`, `Contents`, `Attachments`). Standard channel `.json` exports contain `{ guild, channel, messages }` objects with authors, replies, reactions, and attachments.
-- **How FileFusion handles it:** Auto-detects both schemas, sorts messages into chronological order, resolves mentions and custom emoji tags, preserves replies, reactions, and attached images, and computes chat statistics in the **Insights** tab.
+- **How to export:** Request your official **Discord Data Package** under *User Settings → Privacy and Safety → Request all of my Data*, or export a channel or direct message as a `.json` file.
+- **Archive contents:** Official Discord Data Package `.zip` archive (or individual `messages.json` files) or exported channel `.json` files.
+- **How FileFusion handles it:** Sorts messages chronologically, formats mentions and emojis cleanly, preserves quoted replies, reactions, and attached images, and calculates chat statistics in the **Insights** tab.
 
 ---
 
@@ -63,13 +63,13 @@ This reference documents how to export archives from supported messaging platfor
 
 ### All Supported Platforms: [filefusion.app/ai-chat-export](https://filefusion.app/ai-chat-export)
 
-| Platform | Dedicated route | Export location | File and schema detected |
+| Platform | Dedicated route | Export location | Supported export files |
 | :--- | :--- | :--- | :--- |
-| **ChatGPT (OpenAI)** | [chatgpt-export-to-markdown](https://filefusion.app/chatgpt-export-to-markdown) | *Settings → Data controls → Export data* | `.zip` or `conversations.json` (`mapping` graph reconstructed from `current_node` so discarded regenerations are excluded) |
-| **Claude (Anthropic)** | [claude-export-to-markdown](https://filefusion.app/claude-export-to-markdown) | *Settings → Privacy → Export Data* | `.zip` or `conversations.json` (`chat_messages` array with `text`, `thinking`, and `tool_use` content blocks) |
-| **Google Gemini** | [ai-chat-export](https://filefusion.app/ai-chat-export) | *Google Takeout → My Activity → Gemini Apps* | `.zip`, `MyActivity.json`, or `MyActivity.html` |
-| **xAI Grok** | [ai-chat-export](https://filefusion.app/ai-chat-export) | *Account Data Export* | `.zip` or `prod-grok-backend.json` (including nested `$date` timestamps) |
-| **DeepSeek** | [ai-chat-export](https://filefusion.app/ai-chat-export) | *Settings → Data controls → Export data* | `.zip` or `conversations.json` (including `DeepSeek-R1` `THINK` and `RESPONSE` fragments) |
+| **ChatGPT (OpenAI)** | [chatgpt-export-to-markdown](https://filefusion.app/chatgpt-export-to-markdown) | *Settings → Data controls → Export data* | `.zip` archive or `conversations.json` (follows your active conversation path so regenerated drafts are excluded) |
+| **Claude (Anthropic)** | [claude-export-to-markdown](https://filefusion.app/claude-export-to-markdown) | *Settings → Privacy → Export Data* | `.zip` archive or `conversations.json` (includes optional extended thinking steps) |
+| **Google Gemini** | [ai-chat-export](https://filefusion.app/ai-chat-export) | *Google Takeout → My Activity → Gemini Apps* | `.zip` archive, `MyActivity.json`, or `MyActivity.html` |
+| **xAI Grok** | [ai-chat-export](https://filefusion.app/ai-chat-export) | *Account Data Export* | `.zip` archive or `prod-grok-backend.json` |
+| **DeepSeek** | [ai-chat-export](https://filefusion.app/ai-chat-export) | *Settings → Data controls → Export data* | `.zip` archive or `conversations.json` (includes optional R1 thinking steps) |
 
 - **Available outputs:**
   - **Formatted PDF** (single conversation or selected threads)

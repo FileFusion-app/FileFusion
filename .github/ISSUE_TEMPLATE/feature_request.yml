@@ -29,6 +29,6 @@ body:
     id: context
     attributes:
       label: Source app and desired output (optional)
-      description: Name the app that generates the export (for example, Signal, Discord, or Notion) and the output format you need (PDF, Markdown, PNG, or ZIP).
+      description: Name the app that generates the export (for example, Signal, Microsoft Teams chat, or iMessage) and the output format you need (PDF, Markdown, PNG, or ZIP).
     validations:
       required: false

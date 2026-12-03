@@ -38,8 +38,8 @@ FileFusion installs a static offline service worker (`sw.js`) on first load so w
 | Storage API | Default State | What Is Stored | When Cleared |
 | :--- | :--- | :--- | :--- |
 | **In-memory tab state** | Active while open | Loaded file text, parsed messages, and placeholder lookup table | Immediately on **Reset**, reload, or closing the tab |
-| **`sessionStorage`** | Temporary handoff only | Local text handoff when clicking **Mask sensitive data** from *Files to Markdown* or *AI chat export* | Deleted immediately as soon as *Mask data* reads it (`consumeLocalHandoff`) |
-| **`localStorage`** | **Off by default** | Optional user-saved custom terms list (`ff_saved_custom_terms`) **only** if you explicitly check *Save custom terms in this browser* + UI theme preference | Unchecking *Save custom terms in this browser* immediately deletes the saved list |
+| **`sessionStorage`** | Temporary transfer only | Holds text momentarily when sending output from *Files to Markdown* or *AI chat export* to *Mask data* | Cleared immediately as soon as *Mask data* opens it |
+| **`localStorage`** | **Off by default** | UI theme preference, plus your custom terms list **only** if you turn on *Save custom terms in this browser* | Turning off *Save custom terms in this browser* deletes the saved list immediately |
 | **Cookies** | None | FileFusion sets zero tracking or advertising cookies | Not used |
 
 ### Browser Sidebar Extensions (Chrome, Microsoft Edge, and Firefox)

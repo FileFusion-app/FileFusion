@@ -9,7 +9,7 @@ Browser-based workspaces and sidebar extensions for formatting exported chats as
 
 ## About this repository
 
-This repository contains the public documentation, supported export schemas, local-processing verification guides, release notes, and public issue tracker for [FileFusion](https://filefusion.app) and its browser extensions. The production web application and extension builds are maintained in a private repository.
+This repository hosts the public documentation, supported format reference, local-processing verification guide, release notes, and public issue tracker for [FileFusion](https://filefusion.app) and its official browser extensions.
 
 ## Workspaces
 
@@ -23,12 +23,12 @@ This repository contains the public documentation, supported export schemas, loc
 | **Combine files for NotebookLM** | [filefusion.app/combine-files-for-notebooklm](https://filefusion.app/combine-files-for-notebooklm) | Multiple PDFs, Word documents, spreadsheets, `.vtt` and `.srt` meeting transcripts, code folders, and `.zip` archives | Structured `.md` sources with table of contents and automatic 450,000-word splits for Google NotebookLM limits |
 | **Mask data** | [filefusion.app/ai-data-masker](https://filefusion.app/ai-data-masker) | Pasted text or `PDF`, `.docx`, `.xlsx`, `.csv`, `.md`, `.log`, and `.env` files | Reversible numbered placeholders (`[PERSON_1]`, `[EMAIL_1]`, `[API_KEY_1]`, `[CUSTOM_1]`) with reply restoration and `.txt`/`.md` download |
 | **AI chat export** | [filefusion.app/ai-chat-export](https://filefusion.app/ai-chat-export) | ChatGPT, Claude, Google Gemini Takeout, xAI Grok, and DeepSeek `.zip`, `.json`, and `.html` exports | Formatted PDF, combined `.md`, or `.zip` of separate `.md` files for Obsidian and Notion |
-| **ChatGPT to Markdown** | [filefusion.app/chatgpt-export-to-markdown](https://filefusion.app/chatgpt-export-to-markdown) | OpenAI ChatGPT `.zip` archives and `conversations.json` backups | Active-branch `.md`, per-thread `.zip`, or PDF |
+| **ChatGPT to Markdown** | [filefusion.app/chatgpt-export-to-markdown](https://filefusion.app/chatgpt-export-to-markdown) | OpenAI ChatGPT `.zip` archives and `conversations.json` backups | Clean `.md`, per-thread `.zip`, or PDF |
 | **Claude to Markdown** | [filefusion.app/claude-export-to-markdown](https://filefusion.app/claude-export-to-markdown) | Anthropic Claude `.zip` archives and `conversations.json` backups | Clean `.md` (with optional extended thinking blocks), per-thread `.zip`, or PDF |
 
 ## Browser extensions
 
-Official Manifest V3 sidebar extensions run locally alongside web apps using `sidePanel`, `activeTab`, `scripting`, `contextMenus`, and local `storage` permissions, with no `<all_urls>` host permissions.
+Official sidebar extensions run locally alongside your AI chat and access the active tab only when you click an extension action, with no background page reading.
 
 | Extension | Chrome | Microsoft Edge | Firefox |
 | :--- | :--- | :--- | :--- |
@@ -48,7 +48,7 @@ See [docs/ZERO_UPLOAD_VERIFICATION.md](./docs/ZERO_UPLOAD_VERIFICATION.md) for t
 
 ## Documentation and support
 
-- [Export Format Reference](./docs/EXPORT_FORMAT_REFERENCE.md): Supported input schemas, export instructions, and output formats across WhatsApp, Telegram Desktop, Slack, NotebookLM, ChatGPT, Claude, Google Gemini Takeout, Grok, and DeepSeek.
+- [Export Format Reference](./docs/EXPORT_FORMAT_REFERENCE.md): Export instructions and supported file formats across messaging apps, documents, transcripts, and AI chat backups.
 - [Zero-Upload Verification Guide](./docs/ZERO_UPLOAD_VERIFICATION.md): Steps to audit network traffic, offline PWA behavior, browser storage lifecycle, and extension permissions.
 - [Changelog](./CHANGELOG.md): Versioned release history across web workspaces and browser extensions.
 - [Contributing](./CONTRIBUTING.md): How to report export format edge cases with redacted sample snippets or submit documentation updates.

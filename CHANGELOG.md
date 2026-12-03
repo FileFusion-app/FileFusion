@@ -7,22 +7,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [2.2.0] - 2026-12-03
 
 ### Added
-- Auto-detection for **Google Chat Takeout** (`.zip` archives with `messages.json`, `group_info.json`, and attached photos, plus standalone `messages.json`) inside `/chat-to-pdf` with full `Chat as PDF` and `Insights` support.
-- Auto-detection for **Discord** exports (standard channel/DM `.json` exports and official Discord Data Package `.zip` / `messages.json` archives) inside `/chat-to-pdf` with chronological sorting, reply quotes, reactions, and `Insights` support.
-- Automatic **`.vtt` and `.srt` transcript cleaning** inside `/files-to-markdown`, `/combine-files-for-notebooklm`, and `/ai-data-masker`, stripping cue numbers, timestamps, styling tags, and repeated rolling caption lines from Zoom, Microsoft Teams, Google Meet, and YouTube captions while keeping speaker names intact.
-
-### Changed
-- Converted below-the-fold card scroll animations to transform-only GPU motion and hero mini-tabs to GPU `opacity`-only transitions, achieving `100 / 100 / 100 / 100` PageSpeed Insights scores across Mobile and Desktop.
+- Google Chat Takeout support in `Chat to PDF` (`/chat-to-pdf`) for converting Takeout `.zip` archives and `messages.json` files, including attached photos and quoted replies, to PDF and `Insights`.
+- Discord support in `Chat to PDF` (`/chat-to-pdf`) for converting exported channel or direct message `.json` files and official Discord Data Package `.zip` archives to chronological PDFs and `Insights`.
+- Automatic `.vtt` and `.srt` transcript cleaning in `Files to Markdown` (`/files-to-markdown`, `/combine-files-for-notebooklm`, and `/ai-data-masker`) to strip cue numbers, timestamps, styling tags, and repeated caption lines from Zoom, Microsoft Teams, Google Meet, and YouTube transcripts while keeping speaker names intact.
 
 ## [2.1.0] - 2026-12-02
 
 ### Added
-- `Insights` tab across `/chat-to-pdf`, `/whatsapp-chat-to-pdf`, `/telegram-chat-to-pdf`, and `/slack-export-to-pdf` showing message totals, words on average, active days, longest streak, most active day, peak time, `People` breakdown (1-to-1 split comparison and Top-10 group grid with expandable list), hourly and weekday charts, `First to message`, `Longest message`, `Top emojis`, top 5 words across Unicode scripts, and `Media and links` totals.
-- `Hide names` option and `Insights as PNG` export in the `Download` menu alongside `Chat as PDF`.
+- `Insights` tab across `/chat-to-pdf`, `/whatsapp-chat-to-pdf`, `/telegram-chat-to-pdf`, and `/slack-export-to-pdf` showing message totals, average words per message, active days, longest streak, most active day, peak hours and weekdays, per-person breakdown, `First to message`, `Longest message`, `Top emojis`, most used words, and `Media and links` totals.
+- `Hide names` option and `Insights as PNG` download in the `Download` menu alongside `Chat as PDF`.
 
-### Changed
-- WhatsApp parser now detects `MM/DD/YY` and `DD/MM/YY` date order across the full file, strips iPhone directional control marks (`\u200e`), and classifies `.heic` and `.heif` attachments as photos.
-- Telegram and Slack parsers now normalize message dates to local calendar days, convert Slack `:shortcode:` emoji tokens, and wrap long conversation titles across multiple lines in PDF and PNG exports.
+### Fixed
+- Improved `MM/DD/YY` and `DD/MM/YY` date detection, hidden iPhone formatting character cleanup, and `.heic` / `.heif` photo counting in WhatsApp exports.
+- Improved local-timezone date grouping, Slack emoji display, and multi-line conversation title wrapping in PDF and PNG downloads.
 
 ## [2.0.0] - 2026-11-29
 
