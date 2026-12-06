@@ -4,6 +4,16 @@ All notable updates to [FileFusion](https://filefusion.app) and its browser exte
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.0] - 2026-12-06
+
+### Added
+- Expanded automatic detection in `Mask data` (`/ai-data-masker`) and `FileFusion: Mask Sensitive Data` (`v1.1.0`) to cover company and organization names, street addresses, bank account and routing identifiers, government and tax ID numbers, conversational passwords, private keys, and international names and honorifics.
+- Upgraded `FileFusion: Mask Sensitive Data` (`v1.1.0`) and `FileFusion: Combine Files to Markdown` (`v1.1.0`) across Chrome, Microsoft Edge, and Firefox with `.vtt` and `.srt` transcript support, folder drag-and-drop, file reordering, multi-part `.md` splits over 450,000 words, masked or restored `.txt` and `.md` downloads, opt-in browser saving for custom terms, and right-click `Add page to Markdown`.
+
+### Changed
+- Scoped `Reset` in `Mask data` so clearing `Restore reply` leaves `Mask data` text and placeholder mappings intact.
+- Reduced browser extension permissions in `v1.1.0` by removing optional host permissions from both extensions and removing `activeTab` and `scripting` from `FileFusion: Mask Sensitive Data`.
+
 ## [2.2.0] - 2026-12-03
 
 ### Added

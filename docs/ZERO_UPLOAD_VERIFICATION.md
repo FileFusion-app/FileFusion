@@ -46,6 +46,7 @@ FileFusion installs a static offline service worker (`sw.js`) on first load so w
 
 1. Open `chrome://extensions`, `edge://extensions`, or `about:addons` and inspect **FileFusion: Mask Sensitive Data** or **FileFusion: Combine Files to Markdown**.
 2. Verify permissions:
-   - Uses `sidePanel`, `activeTab`, `scripting`, `contextMenus`, and `storage` (local extension storage only).
-   - Zero `host_permissions` (`<all_urls>` is **not** requested)—the extension cannot read web pages in the background and accesses the active tab only when you explicitly trigger an action.
-   - Manifest V3 Content Security Policy (`script-src 'self'; object-src 'none'`) blocks remote code execution.
+   - **FileFusion: Mask Sensitive Data** uses only `sidePanel` (or Firefox `sidebar_action`), `contextMenus`, and `storage` (local extension storage only), with zero `activeTab`, `scripting`, or webpage host permissions.
+   - **FileFusion: Combine Files to Markdown** uses `sidePanel` (or Firefox `sidebar_action`), `activeTab`, `scripting`, `contextMenus`, and `storage`, accessing the active tab only when you click **Add current tab** or choose **Add page to Markdown** from your right-click menu.
+   - Zero `host_permissions` (`<all_urls>` is **not** requested)—neither extension can read web pages in the background.
+   - Manifest V3 Content Security Policy (`script-src 'self'; object-src 'self';`) blocks remote code execution.
