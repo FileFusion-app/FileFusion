@@ -12,6 +12,7 @@ body:
         - Files to Markdown
         - Mask data
         - AI chat export
+        - Windows app
         - Browser extensions
         - New file or export format
     validations:

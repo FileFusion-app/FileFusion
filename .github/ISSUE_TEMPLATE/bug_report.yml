@@ -1,5 +1,5 @@
 name: Bug report or format edge case
-description: Report a parsing, formatting, or UI issue in FileFusion web workspaces or browser extensions.
+description: Report a parsing, formatting, or UI issue in FileFusion web workspaces, the Windows app, or browser extensions.
 title: "[Bug]: "
 labels: ["bug"]
 body:
@@ -11,13 +11,14 @@ body:
   - type: dropdown
     id: workspace
     attributes:
-      label: Workspace or extension
+      label: Workspace, app, or extension
       description: Select where the issue occurred.
       options:
         - Chat to PDF (/chat-to-pdf)
         - Files to Markdown (/files-to-markdown)
         - Mask data (/ai-data-masker)
         - AI chat export (/ai-chat-export)
+        - Windows app (Microsoft Store)
         - Browser extension (Mask Sensitive Data)
         - Browser extension (Combine Files to Markdown)
         - Documentation

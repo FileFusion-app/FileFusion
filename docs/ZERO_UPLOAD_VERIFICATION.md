@@ -17,7 +17,7 @@ This guide explains three ways to verify local-only execution yourself in under 
 5. Inspect the **Network** waterfall:
    - Outbound `POST` / `PUT` / `Fetch/XHR` file uploads: **`0`**
    - Third-party CDN script fetches during file parsing: **`0`** (all PDF, Word, Excel, and ZIP parsers are bundled locally with the static site).
-   - Download URLs begin with `blob:https://filefusion.app/...`, confirming the output file was assembled inside local browser memory.
+   - Download URLs begin with `blob:https://filefusion.app/...`, confirming the output file was assembled directly on your device.
 
 ---
 
@@ -25,7 +25,7 @@ This guide explains three ways to verify local-only execution yourself in under 
 
 FileFusion installs a static offline service worker (`sw.js`) on first load so workspaces continue running with no internet connection:
 
-1. Load [https://filefusion.app](https://filefusion.app) once in Chrome, Edge, Safari, or Firefox.
+1. Load [https://filefusion.app](https://filefusion.app) once in Chrome, Edge, Safari, or Firefox, or open the official [FileFusion Windows app](https://apps.microsoft.com/detail/9NF52D5GXRBC).
 2. Disconnect Wi-Fi, unplug Ethernet, or switch DevTools → **Network** → **Throttling** to **Offline**.
 3. Navigate between workspaces, drop chat `.zip` archives or Office documents, mask sensitive identifiers, and download formatted PDFs or Markdown files completely offline.
 

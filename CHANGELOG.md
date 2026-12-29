@@ -1,8 +1,13 @@
 # Changelog
 
-All notable updates to [FileFusion](https://filefusion.app) and its browser extensions are documented in this file.
+All notable updates to [FileFusion](https://filefusion.app), its Windows app, and its browser extensions are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [2.3.1] - 2026-12-29
+
+### Added
+- Published the official [FileFusion Windows app on the Microsoft Store](https://apps.microsoft.com/detail/9NF52D5GXRBC) for Windows 10 and Windows 11 with offline support across `Chat to PDF`, `Files to Markdown`, `Mask data`, and `AI chat export`.
 
 ## [2.3.0] - 2026-12-06
 

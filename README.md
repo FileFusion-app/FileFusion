@@ -3,13 +3,14 @@
 Browser-based workspaces and sidebar extensions for formatting exported chats as PDF, combining documents into Markdown, masking sensitive text before prompting AI tools, and converting AI chat exports. All file parsing and conversion runs locally in the user's browser without server uploads.
 
 - **Website:** [filefusion.app](https://filefusion.app)
+- **Windows app:** [Microsoft Store](https://apps.microsoft.com/detail/9NF52D5GXRBC)
 - **Local processing verification:** [docs/ZERO_UPLOAD_VERIFICATION.md](./docs/ZERO_UPLOAD_VERIFICATION.md) · [filefusion.app/security](https://filefusion.app/security)
 - **Export format reference:** [docs/EXPORT_FORMAT_REFERENCE.md](./docs/EXPORT_FORMAT_REFERENCE.md)
 - **Release notes:** [CHANGELOG.md](./CHANGELOG.md)
 
 ## About this repository
 
-This repository hosts the public documentation, supported format reference, local-processing verification guide, release notes, and public issue tracker for [FileFusion](https://filefusion.app) and its official browser extensions.
+This repository hosts the public documentation, supported format reference, local-processing verification guide, release notes, and public issue tracker for [FileFusion](https://filefusion.app), its official Windows app, and its official browser extensions.
 
 ## Workspaces
 
@@ -26,7 +27,9 @@ This repository hosts the public documentation, supported format reference, loca
 | **ChatGPT to Markdown** | [filefusion.app/chatgpt-export-to-markdown](https://filefusion.app/chatgpt-export-to-markdown) | OpenAI ChatGPT `.zip` archives and `conversations.json` backups | Clean `.md`, per-thread `.zip`, or PDF |
 | **Claude to Markdown** | [filefusion.app/claude-export-to-markdown](https://filefusion.app/claude-export-to-markdown) | Anthropic Claude `.zip` archives and `conversations.json` backups | Clean `.md` (with optional extended thinking blocks), per-thread `.zip`, or PDF |
 
-## Browser extensions
+## Windows app and browser extensions
+
+Install the official Windows 10 and Windows 11 desktop app from the [Microsoft Store](https://apps.microsoft.com/detail/9NF52D5GXRBC) for offline desktop access across all 4 workspaces.
 
 Official sidebar extensions run locally alongside your AI chat and access the active tab only when you click an extension action, with no background page reading.
 

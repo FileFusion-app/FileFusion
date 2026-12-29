@@ -2,7 +2,7 @@
 
 ## Local-Only Processing Architecture
 
-FileFusion ([https://filefusion.app](https://filefusion.app)) and its official browser extensions process all user files, chat archives, and text prompts locally inside the user's browser tab or extension side panel.
+FileFusion ([https://filefusion.app](https://filefusion.app)), its official Windows app, and its official browser extensions process all user files, chat archives, and text prompts locally on the user's device.
 
 - **Zero file uploads:** Selected files are never transmitted to FileFusion servers or external APIs.
 - **No cloud database:** FileFusion stores no user documents, chat transcripts, or masking lookup tables on any server.
@@ -10,7 +10,7 @@ FileFusion ([https://filefusion.app](https://filefusion.app)) and its official b
 
 ## Reporting a Vulnerability
 
-If you discover a security or privacy issue in [filefusion.app](https://filefusion.app) or in an official FileFusion browser extension:
+If you discover a security or privacy issue in [filefusion.app](https://filefusion.app), the FileFusion Windows app, or an official FileFusion browser extension:
 
 1. **Please do not post exploitable security vulnerabilities in public GitHub Issues.**
 2. Email **[contact@filefusion.app](mailto:contact@filefusion.app)** with:
